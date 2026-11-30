@@ -24,7 +24,7 @@ const required = [
   "Database Management Systems",
   "Artificial Intelligence",
   "CompTIA Network+",
-  "In progress, expected November 2026",
+  "In progress, expected December 2026",
   "Help desk",
   "junior sysadmin",
   "junior network engineer",
