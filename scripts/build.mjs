@@ -1,12 +1,17 @@
-import { cp, mkdir, readFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = (await readFile(join(root, "index.html"), "utf8")).replace(
-  /\s+/g,
-  " ",
+const year = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  year: "numeric",
+}).format(new Date());
+const builtHtml = (await readFile(join(root, "index.html"), "utf8")).replaceAll(
+  "{{COPYRIGHT_YEAR}}",
+  year,
 );
+const html = builtHtml.replace(/\s+/g, " ");
 
 const required = [
   "IT support and networking, with a software developer's toolkit.",
@@ -15,6 +20,7 @@ const required = [
   "https://github.com/manhardt23/Email-Application-Tracker-API",
   "https://github.com/manhardt23/Ticket-to-Ride-Route-Optimizer",
   "Quakertown, PA",
+  `© ${year} Jacob Manhardt`,
   "Syracuse, NY",
   "Bachelor of Science, Computer Science",
   "May 2026",
@@ -83,7 +89,8 @@ if (missing.length || present.length) {
 
 const dist = join(root, "dist");
 await mkdir(dist, { recursive: true });
-for (const file of ["index.html", "styles.css", "favicon.svg"]) {
+await writeFile(join(dist, "index.html"), builtHtml);
+for (const file of ["styles.css", "favicon.svg"]) {
   await cp(join(root, file), join(dist, file));
 }
 
